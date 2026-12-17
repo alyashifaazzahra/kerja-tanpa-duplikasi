@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data is mock data held in the browser by `src/hooks/use-data.tsx` (seeded from `src/lib/lesin.ts`, saved to localStorage); there is no backend. Why: the assignment asks for mockup data and demo accounts.
+- Signed-in pages wrap their content in `AppShell` (`src/components/app-shell.tsx`), which enforces the admin/siswa role. Why: one place for the role guard and navigation.

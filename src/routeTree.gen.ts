@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminPesananRouteImport } from './routes/admin.pesanan'
+import { Route as AdminSiswaRouteImport } from './routes/admin.siswa'
+import { Route as AdminTutorRouteImport } from './routes/admin.tutor'
+import { Route as SiswaIndexRouteImport } from './routes/siswa.index'
+import { Route as SiswaJadwalRouteImport } from './routes/siswa.jadwal'
+import { Route as SiswaPesanRouteImport } from './routes/siswa.pesan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPesananRoute = AdminPesananRouteImport.update({
+  id: '/admin/pesanan',
+  path: '/admin/pesanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSiswaRoute = AdminSiswaRouteImport.update({
+  id: '/admin/siswa',
+  path: '/admin/siswa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTutorRoute = AdminTutorRouteImport.update({
+  id: '/admin/tutor',
+  path: '/admin/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiswaIndexRoute = SiswaIndexRouteImport.update({
+  id: '/siswa/',
+  path: '/siswa/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiswaJadwalRoute = SiswaJadwalRouteImport.update({
+  id: '/siswa/jadwal',
+  path: '/siswa/jadwal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiswaPesanRoute = SiswaPesanRouteImport.update({
+  id: '/siswa/pesan',
+  path: '/siswa/pesan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/masuk': typeof MasukRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/admin/siswa': typeof AdminSiswaRoute
+  '/admin/tutor': typeof AdminTutorRoute
+  '/siswa/jadwal': typeof SiswaJadwalRoute
+  '/siswa/pesan': typeof SiswaPesanRoute
+  '/admin/': typeof AdminIndexRoute
+  '/siswa/': typeof SiswaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/masuk': typeof MasukRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/admin/siswa': typeof AdminSiswaRoute
+  '/admin/tutor': typeof AdminTutorRoute
+  '/siswa/jadwal': typeof SiswaJadwalRoute
+  '/siswa/pesan': typeof SiswaPesanRoute
+  '/admin': typeof AdminIndexRoute
+  '/siswa': typeof SiswaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/masuk': typeof MasukRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/admin/siswa': typeof AdminSiswaRoute
+  '/admin/tutor': typeof AdminTutorRoute
+  '/siswa/jadwal': typeof SiswaJadwalRoute
+  '/siswa/pesan': typeof SiswaPesanRoute
+  '/admin/': typeof AdminIndexRoute
+  '/siswa/': typeof SiswaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/masuk'
+    | '/admin/pesanan'
+    | '/admin/siswa'
+    | '/admin/tutor'
+    | '/siswa/jadwal'
+    | '/siswa/pesan'
+    | '/admin/'
+    | '/siswa/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/masuk'
+    | '/admin/pesanan'
+    | '/admin/siswa'
+    | '/admin/tutor'
+    | '/siswa/jadwal'
+    | '/siswa/pesan'
+    | '/admin'
+    | '/siswa'
+  id:
+    | '__root__'
+    | '/'
+    | '/masuk'
+    | '/admin/pesanan'
+    | '/admin/siswa'
+    | '/admin/tutor'
+    | '/siswa/jadwal'
+    | '/siswa/pesan'
+    | '/admin/'
+    | '/siswa/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MasukRoute: typeof MasukRoute
+  AdminPesananRoute: typeof AdminPesananRoute
+  AdminSiswaRoute: typeof AdminSiswaRoute
+  AdminTutorRoute: typeof AdminTutorRoute
+  SiswaJadwalRoute: typeof SiswaJadwalRoute
+  SiswaPesanRoute: typeof SiswaPesanRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  SiswaIndexRoute: typeof SiswaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/pesanan': {
+      id: '/admin/pesanan'
+      path: '/admin/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AdminPesananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/siswa': {
+      id: '/admin/siswa'
+      path: '/admin/siswa'
+      fullPath: '/admin/siswa'
+      preLoaderRoute: typeof AdminSiswaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/tutor': {
+      id: '/admin/tutor'
+      path: '/admin/tutor'
+      fullPath: '/admin/tutor'
+      preLoaderRoute: typeof AdminTutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siswa/': {
+      id: '/siswa/'
+      path: '/siswa'
+      fullPath: '/siswa/'
+      preLoaderRoute: typeof SiswaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siswa/jadwal': {
+      id: '/siswa/jadwal'
+      path: '/siswa/jadwal'
+      fullPath: '/siswa/jadwal'
+      preLoaderRoute: typeof SiswaJadwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siswa/pesan': {
+      id: '/siswa/pesan'
+      path: '/siswa/pesan'
+      fullPath: '/siswa/pesan'
+      preLoaderRoute: typeof SiswaPesanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MasukRoute: MasukRoute,
+  AdminPesananRoute: AdminPesananRoute,
+  AdminSiswaRoute: AdminSiswaRoute,
+  AdminTutorRoute: AdminTutorRoute,
+  SiswaJadwalRoute: SiswaJadwalRoute,
+  SiswaPesanRoute: SiswaPesanRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  SiswaIndexRoute: SiswaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
